@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.3](https://github.com/meridianlabs-ai/inspect_vscode/compare/v0.10.2...v0.10.3) (2026-12-01)
+
+
+### Performance Improvements
+
+* send each Task panel edit once ([#248](https://github.com/meridianlabs-ai/inspect_vscode/issues/248)) ([e25a3de](https://github.com/meridianlabs-ai/inspect_vscode/commit/e25a3de4b9b18530597d1fc553cc6afcd60029b6))
+
 ## [0.10.2](https://github.com/meridianlabs-ai/inspect_vscode/compare/v0.10.1...v0.10.2) (2026-11-18)
 
 
