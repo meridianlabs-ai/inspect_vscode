@@ -80,7 +80,14 @@ pnpm build
 pnpm test:webview
 ```
 
-Every PR must state that you ran the tests that cover your change, including any opt-in suites (slow, API-key, Docker) that cover it, name them, and give their results. A PR without that statement is not ready for review.
+Every PR must state that you ran the tests that cover your change, including any of these opt-in gates that cover it, name them, and give their results. `pnpm check` does not run them:
+
+- `pnpm check:proxy-routes` checks the route table in `src/core/package/proxy-scope.ts`. It needs Python 3 with `inspect-ai` and `inspect-scout` installed.
+- `VSCODE_TEST_VERSION=1.93.0 pnpm test` runs the minimum-host test (`src/test/minimumHost.ts`) on VS Code 1.93.0.
+- The shell quoting round trips skip when fish or pwsh is missing. Install them and set `REQUIRE_FISH_TESTS=1` and `REQUIRE_PWSH_TESTS=1` to make a missing shell fail instead. The cmd and Windows PowerShell cases run only on Windows.
+- The view asset tests in `src/test/suite/view-path-integration.test.ts` skip unless the `inspect` and `scout` commands are on `PATH`.
+
+A PR without that statement is not ready for review.
 
 ### Debugging
 
