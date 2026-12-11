@@ -80,7 +80,7 @@ pnpm build
 pnpm test:webview
 ```
 
-Every PR must state that you ran the tests that cover your change, including any of these opt-in gates that cover it, name them, and give their results. `pnpm check` does not run the first two, and the last two skip inside it when their tools are missing:
+Every PR must state that you ran the tests that cover your change, including any of these opt-in tests that cover it, name them, and give their results. `pnpm check` does not run the first two, and the last two skip inside it when their tools are missing:
 
 - `pnpm check:proxy-routes` checks the route table in `src/core/package/proxy-scope.ts`. It needs Python 3 with `inspect-ai` and `inspect-scout` installed.
 - `VSCODE_TEST_VERSION=1.93.0 pnpm test` runs the minimum-host test (`src/test/minimumHost.ts`) on VS Code 1.93.0.
