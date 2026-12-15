@@ -5,6 +5,10 @@
       "include-component-in-tag": false,
       "changelog-sections": [
         {
+          "type": "security",
+          "section": "Security"
+        },
+        {
           "type": "feat",
           "section": "Features"
         },
