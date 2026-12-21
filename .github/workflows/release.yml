@@ -16,7 +16,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: meridianlabs-ai/actions/.github/workflows/release-please-vscode.yml@d05ec24ac2bf0ee84e47dbec26c112adca24562e # main
+    uses: meridianlabs-ai/actions/.github/workflows/release-please-vscode.yml@3600437e862510966101566e3d02213d6f7e7fc7 # main
     with:
       publish-tag: ${{ inputs.publish-tag }}
     # Only the secrets the reusable workflow uses, not `secrets: inherit`, so
@@ -43,7 +43,7 @@ jobs:
       contents: read
       id-token: write # Trusted Publishing (Marketplace and Open VSX)
     steps:
-      - uses: meridianlabs-ai/actions/vscode-publish@d05ec24ac2bf0ee84e47dbec26c112adca24562e # main
+      - uses: meridianlabs-ai/actions/vscode-publish@3600437e862510966101566e3d02213d6f7e7fc7 # main
         with:
           extension-id: ukaisi.inspect-ai
           tag: ${{ needs.release.outputs.tag_name }}
