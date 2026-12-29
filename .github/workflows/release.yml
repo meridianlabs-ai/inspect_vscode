@@ -18,6 +18,9 @@ jobs:
       pull-requests: write
     uses: meridianlabs-ai/actions/.github/workflows/release-please-vscode.yml@d05ec24ac2bf0ee84e47dbec26c112adca24562e # main
     with:
+      # Mentioned in the "awaiting approval" Slack ping; the `marketplace`
+      # environment's reviewers.
+      approvers: "dragonstyle epatey brandly"
       publish-tag: ${{ inputs.publish-tag }}
     # Only the secrets the reusable workflow uses, not `secrets: inherit`, so
     # the other repository and organization secrets stay out of it.
