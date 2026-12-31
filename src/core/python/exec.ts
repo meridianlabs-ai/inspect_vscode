@@ -14,29 +14,35 @@ export function runPythonModule(
   return runPython(["-m", module, ...args], cwd);
 }
 
+// Every path pythonBinaryPath checks, in order
+export function pythonBinaryCandidates(
+  interpreter: PythonInterpreter,
+  binary: string
+): string[] {
+  // First look within the bin dir of the interpreter
+  const interpreterPaths = interpreter.pythonBinDir
+    ? [
+        toAbsolutePath(interpreter.pythonBinDir)
+          .child(inspectBinDir())
+          .child(binary).path,
+      ]
+    : [];
+
+  // If it isn't there, look around based upon heuristics (these can repeat
+  // the path above, as they do for a virtual environment)
+  return [
+    ...new Set([...interpreterPaths, ...platformPaths(interpreter, binary)]),
+  ];
+}
+
 export function pythonBinaryPath(
   interpreter: PythonInterpreter,
   binary: string
 ): AbsolutePath | null {
-  // First look within the bin dir of the interpreter
-  if (interpreter.pythonBinDir) {
-    const binaryPath = toAbsolutePath(interpreter.pythonBinDir)
-      .child(inspectBinDir())
-      .child(binary);
-    if (existsSync(binaryPath.path)) {
-      return binaryPath;
-    }
-  }
-
-  // We couldn't find it, so now look around based upon heuristics
-  const path = platformPaths(interpreter, binary).find((path) => {
+  const path = pythonBinaryCandidates(interpreter, binary).find((path) => {
     return existsSync(path);
   });
-  if (path) {
-    return toAbsolutePath(path);
-  } else {
-    return null;
-  }
+  return path ? toAbsolutePath(path) : null;
 }
 
 // A list of heuristic paths to use if we can't find inspect

@@ -24,6 +24,7 @@ import {
 } from "../../components/notebook";
 import { readTemplate, templates } from "../../components/templates";
 import { Command } from "../../core/command";
+import { log } from "../../core/log";
 import { ExecManager } from "../../core/package/exec-manager";
 import { toAbsolutePath, workspacePath } from "../../core/path";
 import {
@@ -61,6 +62,15 @@ export class ShowTaskList implements Command {
   }
   private static readonly id = "inspect.taskOutlineList";
   public readonly id = ShowTaskList.id;
+}
+
+export class ShowExtensionLogCommand implements Command {
+  private static readonly id = "inspect.showExtensionLog";
+  public readonly id = ShowExtensionLogCommand.id;
+
+  execute() {
+    log.show();
+  }
 }
 
 export class RunSelectedEvalCommand implements Command {

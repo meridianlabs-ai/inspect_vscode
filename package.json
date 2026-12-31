@@ -200,6 +200,12 @@
         "enablement": "workspaceFolderCount != 0 && inspect_ai.inspect_scout.installed == true"
       },
       {
+        "command": "inspect.showExtensionLog",
+        "title": "Show Extension Log",
+        "category": "Inspect",
+        "enablement": "workspaceFolderCount != 0"
+      },
+      {
         "command": "inspect.createTask",
         "title": "Create Task",
         "category": "Inspect",
@@ -451,7 +457,7 @@
     "viewsWelcome": [
       {
         "view": "inspect_ai.task-outline-view",
-        "contents": "The Inspect extension requires the inspect-ai package. Please install with\n\n pip install --upgrade inspect-ai",
+        "contents": "The Inspect extension could not find a working inspect command for the selected Python interpreter. If the inspect-ai package is not installed, install it with\n\n pip install --upgrade inspect-ai\n\nIf it is already installed, the extension log shows what went wrong.\n[Show Extension Log](command:inspect.showExtensionLog)",
         "when": "workspaceFolderCount != 0 && inspect_ai.task-outline-view.noInspect"
       },
       {

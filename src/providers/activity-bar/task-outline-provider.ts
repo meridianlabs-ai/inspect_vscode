@@ -38,6 +38,7 @@ import {
   DebugSelectedEvalCommand,
   EditSelectedTaskCommand,
   RunSelectedEvalCommand,
+  ShowExtensionLogCommand,
   ShowTaskList,
   ShowTaskTree,
 } from "./task-outline-commands";
@@ -119,6 +120,7 @@ export async function activateTaskOutline(
 
   return [
     [
+      new ShowExtensionLogCommand(),
       new ShowTaskList(treeDataProvider),
       new ShowTaskTree(treeDataProvider),
       new RunSelectedEvalCommand(inspectEvalMgr),

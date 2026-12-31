@@ -6,7 +6,11 @@ import { Disposable } from "vscode";
 import { log } from "../log";
 import { AbsolutePath, toAbsolutePath } from "../path";
 import { runProcess } from "../process";
-import { pythonBinaryPath, pythonInterpreter } from "../python";
+import {
+  pythonBinaryCandidates,
+  pythonBinaryPath,
+  pythonInterpreter,
+} from "../python";
 
 export interface VersionDescriptor {
   raw: string;
@@ -19,6 +23,7 @@ export interface VersionDescriptor {
 // interpreter hasn't been changed
 export class PackagePropsCache implements Disposable {
   private readonly eventHandle_: Disposable;
+  private binPathFailure_: string | null = null;
 
   constructor(
     private package_: string,
@@ -32,6 +37,7 @@ export class PackagePropsCache implements Disposable {
       this.binPath_ = null;
       this.version_ = null;
       this.viewPath_ = null;
+      this.binPathFailure_ = null;
     });
   }
 
@@ -50,6 +56,15 @@ export class PackagePropsCache implements Disposable {
   setBinPath(binPath: AbsolutePath) {
     log.info(`${this.package_} bin path: ${binPath.path}`);
     this.binPath_ = binPath;
+  }
+
+  // PackageManager repeats a failed search every few seconds, so log the
+  // failure when it changes rather than on every attempt
+  logBinPathFailure(reason: string) {
+    if (this.binPathFailure_ !== reason) {
+      this.binPathFailure_ = reason;
+      log.info(`${this.package_} bin path not found: ${reason}`);
+    }
   }
 
   get version(): VersionDescriptor | null {
@@ -187,12 +202,16 @@ export function packageBinPath(
     const interpreter = pythonInterpreter();
     if (interpreter.available) {
       try {
-        const binPath = pythonBinaryPath(
-          interpreter,
-          packageFileName(packagePropsCache.pkg_bin)
-        );
+        const binary = packageFileName(packagePropsCache.pkg_bin);
+        const binPath = pythonBinaryPath(interpreter, binary);
         if (binPath) {
           packagePropsCache.setBinPath(binPath);
+        } else {
+          const python = interpreter.execCommand?.join(" ");
+          const searched = pythonBinaryCandidates(interpreter, binary);
+          packagePropsCache.logBinPathFailure(
+            `no ${binary} for ${python}, searched ${searched.join(", ")}`
+          );
         }
         return binPath;
       } catch (error) {
@@ -201,6 +220,7 @@ export function packageBinPath(
         return null;
       }
     } else {
+      packagePropsCache.logBinPathFailure("no Python interpreter available");
       return null;
     }
   }
